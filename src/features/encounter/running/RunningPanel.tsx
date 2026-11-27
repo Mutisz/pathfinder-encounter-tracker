@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { canDelay, delayedParticipants, removedParticipants, visibleOrder } from '@/lib/encounter';
 import type { Encounter, Participant } from '@/types/encounter';
 import { StatblockView } from '@/features/library/StatblockView/StatblockView';
-import { HpBadge, KindBadge } from '../HpBadge';
+import { AcBadge, HpBadge, KindBadge } from '../HpBadge';
 import { useEncounterActions } from '../useEncounterActions';
 import { EndEncounterDialog, HpDialog, RemoveDialog, RemovedDialog, ZeroHpDialog, type HpDialogState } from './dialogs';
 
@@ -98,6 +98,7 @@ export function RunningPanel({ enc }: { enc: Encounter }) {
                         {p.name}
                       </button>
                       <HpBadge p={p} />
+                      <AcBadge p={p} />
                       <span className="grow" />
                       {qIdx === -1 ? (
                         <Button size="sm" onClick={() => actions.queueReturn(p.id)} disabled={!active}>
@@ -247,6 +248,7 @@ function ParticipantRow({
         )}
       </button>
       <HpBadge p={p} />
+      <AcBadge p={p} />
       <span className="flex flex-wrap gap-1">
         <Button size="sm" onClick={onDamage}>
           Damage

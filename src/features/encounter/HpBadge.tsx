@@ -1,3 +1,4 @@
+import { modifierTotals } from '@/lib/statblock';
 import type { Participant } from '@/types/encounter';
 
 export function HpBadge({ p }: { p: Participant }) {
@@ -25,6 +26,18 @@ export function KindBadge({ kind }: { kind: Participant['kind'] }) {
       className={`rounded px-1.5 py-0.5 text-[10px] font-bold uppercase ${kind === 'player' ? 'bg-blue-100 text-blue-800' : 'bg-red-100 text-red-800'}`}
     >
       {kind === 'player' ? 'PC' : 'NPC'}
+    </span>
+  );
+}
+
+/** Armor Class from the participant's statblock snapshot, with conditional totals (e.g. shield raised). */
+export function AcBadge({ p }: { p: Participant }) {
+  const { value, modifiers } = p.statblock.ac;
+  const conditional = modifiers.length > 0 ? modifierTotals(value, modifiers, false) : '';
+  return (
+    <span className="whitespace-nowrap text-xs" title={conditional ? `AC ${value} (${conditional})` : 'Armor Class'}>
+      <span className="font-semibold">AC {value}</span>
+      {conditional && <span className="ml-1 text-stone-500">({conditional})</span>}
     </span>
   );
 }
